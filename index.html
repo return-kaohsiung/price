@@ -47,6 +47,11 @@ section{padding:34px 0 6px}
 .right{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
 .bk{display:inline-flex;align-items:center;font-size:14px;font-weight:700;text-decoration:none;color:#1a424b;background:var(--gold);border-radius:999px;padding:7px 14px;min-height:38px;white-space:nowrap}
 .bk:focus-visible{outline:3px solid #f2ebe0;outline-offset:2px}
+.buy{display:flex;align-items:center;gap:10px;margin-top:14px;padding-top:14px;border-top:1px solid rgba(210,166,121,.25)}
+.buy .pr{margin-right:auto}
+.cnt{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);white-space:nowrap}
+.cnt:empty{display:none}
+.cnt svg{width:14px;height:14px;fill:var(--sub)}
 @media (max-width:374px){.wrap{padding:0 14px}.card{padding:16px 14px}.nm{font-size:17px}.pr{font-size:20px}.bk{font-size:13px;padding:6px 11px}}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .nm{font-size:19px;font-weight:700;line-height:1.35}
@@ -152,7 +157,9 @@ const classes=[
 {n:"客製化調整計畫",e:"Bespoke",m:60,p:1800,f:"以主要困擾為起點，同一個地方反覆不舒服，並且開始影響日常生活、情緒、工作、睡眠或運動表現",d:"從評估、調整到生活建議及練習，規劃一段有目標、有階段性 60 分鐘的調整計畫。"}];
 const $=s=>document.getElementById(s),money=v=>"$"+v.toLocaleString("en-US");
 const BOOK="https://liff.line.me/2009334340-Y1oNUVXx";
-const right=c=>`<div class="right"><span class="pr">${money(c.p)}</span><a class="bk" href="${BOOK}">預約此方案 ›</a></div>`;
+const CRM="https://script.google.com/macros/s/AKfycbzJSrlN1omamPoxTwPFKEX0WBVVIi1u5mYaJzshcXpGnKBgu2JB99AY0LE-rhI8FBg0/exec";
+const ICON='<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5" r="3"/><path d="M2 15c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5z"/></svg>';
+const buy=c=>`<div class="buy"><span class="pr">${money(c.p)}</span><span class="cnt" data-n="${c.n}"></span><a class="bk" href="${BOOK}">預約此方案 ›</a></div>`;
 const q=new URLSearchParams(location.search).get("q");
 if(q&&/^https:\/\/script\.google(usercontent)?\.com\//.test(q)){
 $("helperLink").href=q;
@@ -163,12 +170,12 @@ try{fetch(url,{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(()=>{new I
 ping("open");
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".bk"))ping("book")});
 }
-$("checks").innerHTML=checks.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.m} 分</small></span>${right(c)}</div>
+$("checks").innerHTML=checks.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.m} 分</small></span></div>
 <div class="bar"><span class="b1" style="width:${c.t/c.m*100}%">檢測 ${c.t} 分</span><span class="b2" style="width:${c.a/c.m*100}%">調整 ${c.a} 分</span></div>
 <div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-<p class="desc">${c.d}</p><div class="fit"><b>適合類型</b>${c.f}</div></article>`).join("");
-$("classes").innerHTML=classes.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.e}・${c.m} 分</small></span>${right(c)}</div>
-<div class="fit" style="border:0;padding-top:4px;margin-top:6px"><b>適合</b>${c.f}</div><p class="desc" style="color:var(--sub)">${c.d}</p></article>`).join("");
+<p class="desc">${c.d}</p><div class="fit"><b>適合類型</b>${c.f}</div>${buy(c)}</article>`).join("");
+$("classes").innerHTML=classes.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.e}・${c.m} 分</small></span></div>
+<div class="fit" style="border:0;padding-top:4px;margin-top:6px"><b>適合</b>${c.f}</div><p class="desc" style="color:var(--sub)">${c.d}</p>${buy(c)}</article>`).join("");
 /* 玻璃浮出：同一批出現的依序延遲；一打開那批多等一下，客人才看得到 */
 const els=[...document.querySelectorAll(".rv")];
 if("IntersectionObserver" in window){
@@ -180,6 +187,10 @@ const go=()=>requestAnimationFrame(()=>setTimeout(()=>els.forEach(el=>io.observe
 document.readyState==="complete"?go():addEventListener("load",go);
 setTimeout(()=>{if(first)els.forEach(el=>el.classList.add("in"))},6000); /* 保險：動畫沒啟動就 6 秒後全部直接顯示 */
 }
+/* 各方案被預約的次數：向 CRM 拿，拿不到就不顯示 */
+try{let cu=CRM;if(q&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(q))cu=q.split("?")[0];
+fetch(cu+"?page=counts",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.counts)return;
+document.querySelectorAll(".cnt").forEach(el=>{const v=+j.counts[el.dataset.n];if(v>0){el.innerHTML=ICON+v.toLocaleString("en-US");el.title="已預約 "+v+" 次"}})}).catch(()=>{})}catch(e){}
 /* 報告左右滑的小圓點 */
 const car=$("car"),dots=[...document.querySelectorAll("#dots i")];
 if(car){const W=()=>car.firstElementChild.offsetWidth+10,cur=()=>Math.round(car.scrollLeft/W()),to=k=>car.scrollTo({left:Math.max(0,Math.min(dots.length-1,k))*W(),behavior:"smooth"});
