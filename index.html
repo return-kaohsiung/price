@@ -51,6 +51,7 @@ section{padding:34px 0 6px}
 .buy .pr{margin-right:auto}
 .cnt{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--sub);white-space:nowrap}
 .cnt:empty{display:none}
+.ask{color:var(--gold);font-size:16px;font-weight:500;line-height:1.55;margin:8px 0 4px}
 .cnt svg{width:14px;height:14px;fill:var(--sub)}
 @media (max-width:374px){.wrap{padding:0 14px}.card{padding:16px 14px}.nm{font-size:17px}.pr{font-size:20px}.bk{font-size:13px;padding:6px 11px}}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
@@ -148,9 +149,9 @@ section{padding:34px 0 6px}
 <script>
 {
 const checks=[
-{n:"靜態張力解析",m:60,p:3000,t:15,a:45,tags:["靜態檢測","專屬報告 1 份"],d:"運用 15 分鐘的單項靜態檢測及分析，掃描看不見的骨骼偏移與長年緊繃的異常張力點，更是數據化紀錄，並搭配 45 分鐘手法釋放緊繃的痠痛點。",f:"長期靜態生活者、久站久坐、長期姿勢不良、反覆肌肉不適"},
-{n:"深度動能解析",m:60,p:3000,t:30,a:30,tags:["靜態檢測","動態檢測","平衡檢測","專屬報告 3 份"],d:"透過 30 分靜態、動態及平衡檢測及分析，全方面掃描的「錯誤發力習慣」與「動力鍊斷點」，並搭配 30 分鐘的關鍵肌群及結構減壓，用最客觀的數據拒絕運動傷害，為您的身體建立長遠的護城河。",f:"各類運動愛好者（健身、皮拉提斯、高爾夫球）、想突破訓練瓶頸者、重視防跌與平衡退化的銀髮族"},
-{n:"全域高階重塑",m:90,p:3600,t:30,a:60,tags:["靜態檢測","動態檢測","平衡檢測","專屬報告 3 份"],d:"以 30 分鐘全視角數據檢測作為起始，為 60 分鐘深度客製化調整精準定位開啟修復藍圖，從深層肌理到動力鍊，進行一次徹頭徹尾的全域高階重塑。",f:"想深度修復和認識自己身體狀態、追求完整數據解析、嚴重代償、陳舊不適反覆發作"}];
+{n:"靜態張力解析",m:60,p:3000,t:15,a:45,q:"長時間久站久坐，腰痠背痛始終反覆發生？",d:"掃描肌肉與骨骼在靜止狀態下的平衡程度，以數據完整紀錄，並搭配課程釋放緊繃的痠痛點。"},
+{n:"深度動能解析",m:60,p:3000,t:30,a:30,q:"熱愛運動，卻曾因運動傷害而不敢再動，或想讓訓練更上一層樓？",d:"全方位找出「錯誤發力習慣」與「動力鍊斷點」，並搭配關鍵肌群及結構減壓，用最客觀的數據拒絕運動傷害，為身體建立長遠的護城河。"},
+{n:"全域高階重塑",m:90,p:3600,t:30,a:60,q:"陳年不適反覆發作，試過許多方法仍找不到根源？",d:"掃描肌肉與骨骼在靜態、動態與平衡下的完整狀態，以數據定位問題核心，並搭配深度客製化調整，進行一次徹底的全域高階重塑。"}];
 const classes=[
 {n:"聚焦定向",e:"Focused Session",m:25,p:1000,f:"今天某一處特別緊繃、卡住或不適，想要短時間內快速放鬆",d:"在 25 分鐘內，將時間專注於單一關鍵區域。"},
 {n:"日常照護",e:"Routine Session",m:60,p:1600,f:"定期保養、長時間疲勞、久坐久站上班族，但不會有極度不適感影響到生活狀態",d:"透過 60 分鐘的全身整合式調整，把堆積的壓力與負擔好好卸下。"},
@@ -172,8 +173,7 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest(".bk
 }
 $("checks").innerHTML=checks.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.m} 分</small></span></div>
 <div class="bar"><span class="b1" style="width:${c.t/c.m*100}%">檢測 ${c.t} 分</span><span class="b2" style="width:${c.a/c.m*100}%">調整 ${c.a} 分</span></div>
-<div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-<p class="desc">${c.d}</p><div class="fit"><b>適合類型</b>${c.f}</div>${buy(c)}</article>`).join("");
+<p class="ask">${c.q}</p><p class="desc" style="margin-top:2px">${c.d}</p>${buy(c)}</article>`).join("");
 $("classes").innerHTML=classes.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.e}・${c.m} 分</small></span></div>
 <div class="fit" style="border:0;padding-top:4px;margin-top:6px"><b>適合</b>${c.f}</div><p class="desc" style="color:var(--sub)">${c.d}</p>${buy(c)}</article>`).join("");
 /* 玻璃浮出：同一批出現的依序延遲；一打開那批多等一下，客人才看得到 */
