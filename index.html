@@ -187,10 +187,15 @@ const go=()=>requestAnimationFrame(()=>setTimeout(()=>els.forEach(el=>io.observe
 document.readyState==="complete"?go():addEventListener("load",go);
 setTimeout(()=>{if(first)els.forEach(el=>el.classList.add("in"))},6000); /* 保險：動畫沒啟動就 6 秒後全部直接顯示 */
 }
-/* 各方案被預約的次數：向 CRM 拿，拿不到就不顯示 */
+/* 各方案被預約的次數：先顯示存好的數字（一打開就有），再到背景向 CRM 拿最新的換上去；拿不到就維持存好的 */
+const SEED={at:"2026-12-22T16:46:33.897Z",counts:{"聚焦定向":2,"日常照護":5691,"客製化調整計畫":2369,"靜態張力解析":4,"深度動能解析":4,"全域高階重塑":16}};
+const showCnt=c=>document.querySelectorAll(".cnt").forEach(el=>{const v=+c[el.dataset.n];if(v>0){el.innerHTML=ICON+v.toLocaleString("en-US");el.title="已預約 "+v+" 次"}});
+let saved=SEED;
+try{const o=JSON.parse(localStorage.getItem("priceCounts"));if(o&&o.counts&&o.at>SEED.at)saved={counts:Object.assign({},SEED.counts,o.counts)}}catch(e){}
+showCnt(saved.counts);
 try{let cu=CRM;if(q&&/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec/.test(q))cu=q.split("?")[0];
-fetch(cu+"?page=counts",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.counts)return;
-document.querySelectorAll(".cnt").forEach(el=>{const v=+j.counts[el.dataset.n];if(v>0){el.innerHTML=ICON+v.toLocaleString("en-US");el.title="已預約 "+v+" 次"}})}).catch(()=>{})}catch(e){}
+fetch(cu+"?page=counts",{cache:"no-store"}).then(r=>r.json()).then(j=>{if(!j||!j.ok||!j.counts)return;showCnt(j.counts);
+try{localStorage.setItem("priceCounts",JSON.stringify({at:j.at,counts:j.counts}))}catch(e){}}).catch(()=>{})}catch(e){}
 /* 報告左右滑的小圓點 */
 const car=$("car"),dots=[...document.querySelectorAll("#dots i")];
 if(car){const W=()=>car.firstElementChild.offsetWidth+10,cur=()=>Math.round(car.scrollLeft/W()),to=k=>car.scrollTo({left:Math.max(0,Math.min(dots.length-1,k))*W(),behavior:"smooth"});
