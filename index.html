@@ -154,8 +154,8 @@ const checks=[
 {n:"全域高階重塑",m:90,p:3600,t:30,a:60,q:"陳年不適反覆發作，試過許多方法仍找不到根源？",d:"掃描肌肉與骨骼在靜態、動態與平衡下的完整狀態，以數據定位問題核心，並搭配深度客製化調整，進行一次徹底的全域高階重塑。"}];
 const classes=[
 {n:"聚焦定向",e:"Focused Session",m:25,p:1000,f:"今天某一處特別緊繃、卡住或不適，想要短時間內快速放鬆",d:"在 25 分鐘內，將時間專注於單一關鍵區域。"},
-{n:"日常照護",e:"Routine Session",m:60,p:1600,f:"定期保養、長時間疲勞、久坐久站上班族，但不會有極度不適感影響到生活狀態",d:"透過 60 分鐘的全身整合式調整，把堆積的壓力與負擔好好卸下。"},
-{n:"客製化調整計畫",e:"Bespoke",m:60,p:1800,f:"以主要困擾為起點，同一個地方反覆不舒服，並且開始影響日常生活、情緒、工作、睡眠或運動表現",d:"從評估、調整到生活建議及練習，規劃一段有目標、有階段性 60 分鐘的調整計畫。"}];
+{n:"日常照護",e:"Routine Session",m:60,p:1600,f:"沒有特定部位困擾，以全身放鬆、疲勞舒緩及定期身體保養，維持良好的活動狀態為主要需求。",d:""},
+{n:"客製化調整計畫",e:"Bespoke",m:60,p:1800,f:"有特定部位反覆緊繃、不適或活動受限，希望針對個別狀況規劃一段有目標、有階段性 60 分鐘的調整計畫",d:""}];
 const $=s=>document.getElementById(s),money=v=>"$"+v.toLocaleString("en-US");
 const BOOK="https://liff.line.me/2009334340-Y1oNUVXx";
 const CRM="https://script.google.com/macros/s/AKfycbzJSrlN1omamPoxTwPFKEX0WBVVIi1u5mYaJzshcXpGnKBgu2JB99AY0LE-rhI8FBg0/exec";
@@ -175,7 +175,7 @@ $("checks").innerHTML=checks.map(c=>`<article class="card rv"><div class="top"><
 <div class="bar"><span class="b1" style="width:${c.t/c.m*100}%">檢測 ${c.t} 分</span><span class="b2" style="width:${c.a/c.m*100}%">調整 ${c.a} 分</span></div>
 <p class="ask">${c.q}</p><p class="desc" style="margin-top:2px">${c.d}</p>${buy(c)}</article>`).join("");
 $("classes").innerHTML=classes.map(c=>`<article class="card rv"><div class="top"><span class="nm">${c.n}<small>${c.e}・${c.m} 分</small></span></div>
-<div class="fit" style="border:0;padding-top:4px;margin-top:6px"><b>適合</b>${c.f}</div><p class="desc" style="color:var(--sub)">${c.d}</p>${buy(c)}</article>`).join("");
+<div class="fit" style="border:0;padding-top:4px;margin-top:6px"><b>適合</b>${c.f}</div>${c.d?`<p class="desc" style="color:var(--sub)">${c.d}</p>`:""}${buy(c)}</article>`).join("");
 /* 玻璃浮出：同一批出現的依序延遲；一打開那批多等一下，客人才看得到 */
 const els=[...document.querySelectorAll(".rv")];
 if("IntersectionObserver" in window){
